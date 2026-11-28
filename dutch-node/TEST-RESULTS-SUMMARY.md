@@ -29,6 +29,23 @@
 | Initial timing reference | Pass, non-scalability | Three complete runs per workload produced stable harness-level timings and resource snapshots. |
 | Expert HAI UI/UX review | Findings recorded | Ten areas rated; mean 3.2/5, with low ratings for entry/task clarity and error recovery. |
 
+## Rerun - 27 November 2026
+
+The suite was rerun against the same fork commit, with Docker Engine 29.9.2 and
+Compose v5.6.1, as step 1 of the supplementary package:
+
+| Area | Result | Evidence-based conclusion |
+|---|---|---|
+| Core startup | Pass | Core services became ready. |
+| Authentication | Pass | Valid token reached the application. |
+| HAI simulator image | Blocked | `Dockerfile.app` no longer builds: its Debian 11 (`bullseye-security`) packages return `404 Not Found` because Debian 11 security support has ended. No substitute image was built. |
+| HAI startup | Blocked | The simulator image does not exist, so the September HAI results cannot be reproduced on a fresh host. |
+
+The September HAI results stay recorded as evidence from that date. Until the
+owner supplies a buildable simulator, they cannot be reproduced. The
+supplementary package results for this node are in
+[../supplementary/TEST-RESULTS-SUMMARY.md](../supplementary/TEST-RESULTS-SUMMARY.md).
+
 ## Overall Task 3.3 position
 
 The Dutch node demonstrates service-level computation, authentication, retained

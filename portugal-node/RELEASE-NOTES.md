@@ -1,5 +1,26 @@
 # Release notes
 
+## Baseline rerun - 27 November 2026
+
+Scripts 00, 01, 02, 10, 11 and 20 were rerun unchanged with `ExpectedCommit` set
+to the supplementary baseline `bfe655d6dc58b49dd1e7b09730083971fbf3d29b`. The
+TEF source was the same supplied `7ba677f` tree with its integration changes.
+The environment was Docker Engine 29.9.2 and Compose v5.6.1.
+
+All six scripts passed:
+
+- the integrated workspace preparation;
+- startup;
+- authentication;
+- data load;
+- feature engineering;
+- the four-stage integrated workflow.
+
+The September functional closure therefore holds on `bfe655d`. The
+supplementary package added PT-SEC-01 (fail-open TEF endpoints) and the
+cross-node `synthetic-data` name collision; see
+[KNOWN-FINDINGS.md](KNOWN-FINDINGS.md).
+
 ## Version 1.2 - validated closure extension
 
 Validated on 8 September 2026 against frozen AI-EFFECT commit `486ccc702bb2afca79fb7d31258d62ee0f94dbfc` and the recorded supplied external TEF fixture.

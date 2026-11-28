@@ -1,5 +1,24 @@
 # Release Notes - v2.1
 
+## Baseline rerun - 27 November 2026
+
+Scripts 00, 01, 02 and 40 were rerun unchanged with `ExpectedCommit` set to the
+supplementary baseline `bfe655d6dc58b49dd1e7b09730083971fbf3d29b`. German node
+code is unchanged since `486ccc7`; only the orchestrator gained per-node
+parameters. The environment was Docker Engine 29.9.2 and Compose v5.6.1.
+
+- Script 00 (preflight) passed.
+- Script 01 (start services) is BLOCKED: the VILLASnode image is still
+  unavailable. No image was substituted.
+- Script 02 (authentication) passed.
+- Script 40 (definition validation) passed.
+
+The September verdicts therefore hold on `bfe655d`. The supplementary package
+covers the security, restart and exchange findings for this node; see
+[../supplementary/TEST-RESULTS-SUMMARY.md](../supplementary/TEST-RESULTS-SUMMARY.md).
+
+## v2.1 - 7 September 2026
+
 This release contains the Germany-node dependency closure gate validated on 7
 September 2026 against frozen source commit
 `486ccc702bb2afca79fb7d31258d62ee0f94dbfc`.

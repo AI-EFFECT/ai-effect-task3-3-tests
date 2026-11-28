@@ -19,6 +19,27 @@
 | VILLAS closure gate | Blocked | Exact Compose image was unavailable from the registry and absent locally; no substitution was attempted. |
 | Closeout inventory | Pass | Baseline and runtime inventory were preserved. |
 
+## Baseline rerun on `bfe655d` - 27 November 2026
+
+| Script | Result |
+|---|---|
+| 00 Preflight | Pass |
+| 01 Start services | Blocked (VILLASnode image unavailable; no substitution) |
+| 02 Authentication | Pass |
+| 40 Definition validation | Pass |
+
+The rerun used Docker Engine 29.9.2 and Compose v5.6.1. The supplementary
+package added these findings for this node:
+
+- the three German services have no restart policy and stayed down after a host
+  reboot;
+- `villas-node` is declared privileged;
+- the services are published on `0.0.0.0`;
+- `SERVICE_API_KEY` defaults to empty in Compose;
+- the data provider's output reference is a directory labelled `json`.
+
+See [../supplementary/TEST-RESULTS-SUMMARY.md](../supplementary/TEST-RESULTS-SUMMARY.md).
+
 ## Overall Task 3.3 position
 
 The German node has a defensible conditional closure. Available orchestrator and

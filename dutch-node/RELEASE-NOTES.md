@@ -1,4 +1,41 @@
-# Release Notes - v1.2
+# Release Notes - v1.3
+
+## v1.3 - 27 November 2026: rerun and PowerShell 5.1 fix
+
+The suite was rerun against the same fork commit
+`22fbb6eca71265a61bc1f0cee16b6d03f372d554` as step 1 of the supplementary
+package. The environment was Docker Engine 29.9.2 and Compose v5.6.1.
+
+### Fixed
+
+- Added `Test-DockerQuiet` to `_Support.ps1`. Scripts 00, 29 and 30 now use it
+  for their Docker existence checks: network inspect, and image inspect for the
+  simulator image. With `$ErrorActionPreference = 'Stop'`, Windows PowerShell
+  5.1 turned the expected "No such image" output of `docker ... *> $null` into
+  a terminating error, so the scripts failed before they could build or
+  report.
+
+### Rerun results
+
+- Script 00 (core services) passed.
+- Script 01 (authentication) passed.
+- Script 29 (HAI simulator image) is **BLOCKED**. The PowerGrid simulator image
+  `powergrid-simulator-app:latest` can no longer be built from the supplied
+  `Dockerfile.app`. Its base image `python:3.9-slim-bullseye` installs Debian 11
+  packages from `bullseye-security`, and the mirror now answers `404 Not Found`
+  for them (for example `libexpat1`, `ucf` and `libasound2`), because Debian 11
+  security support has ended. The September image was built while those
+  packages were still served.
+- Script 30 (HAI startup) is **BLOCKED** for the same reason: the simulator image
+  it needs does not exist.
+- Release condition: the owner supplies a buildable simulator Dockerfile (on a
+  supported Debian release, or pinned to `snapshot.debian.org`) or a published
+  image with a recorded digest. No local substitute was built.
+- Through the `bfe655d` core orchestrator, the supplementary package reproduced
+  the shared logical-format/DataReference handoff failure of the synthesizer
+  workflow.
+
+## v1.2 - 8 September 2026
 
 This release adds the final Dutch-node Task 3.3 closure checks validated on 8
 September 2026 against source commit
