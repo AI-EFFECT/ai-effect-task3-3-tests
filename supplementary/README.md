@@ -15,6 +15,7 @@ This package closes the Task 3.3 elements that the September 2026 closure runs d
 
 - [Runbook and prerequisites](START-HERE.md)
 - [Test catalogue and acceptance criteria](TEST-CATALOGUE.md)
+- [Results summary](TEST-RESULTS-SUMMARY.md)
 - [Script guide](SCRIPT-GUIDE.md)
 - [UX evaluation protocol](UX-EVALUATION-PROTOCOL.md)
 - [Release notes](RELEASE-NOTES.md)
@@ -22,4 +23,4 @@ This package closes the Task 3.3 elements that the September 2026 closure runs d
 
 ## Current status
 
-Version 0.1, not yet executed. The scripts pass the Windows PowerShell 5.1 parser. The vendor services were exercised in memory against the platform's template handlers: the authentication probe gives 401 for missing and invalid tokens and 422 for a valid one, and invalid inputs fail explicitly. A first full run on the frozen baselines is required before any result is reported.
+Version 0.2. The first full run on the frozen baselines took place on 27-28 November 2026. Security, restoration and reboot, and third-party exchange have results; see [TEST-RESULTS-SUMMARY.md](TEST-RESULTS-SUMMARY.md). The UX evaluation (UX-01, UX-02) has not been run yet: it needs 3 to 5 evaluators.

@@ -1,5 +1,25 @@
 # Supplementary package release notes
 
+## v0.2 - 28 November 2026 (first execution)
+
+First full run on the frozen baselines, 27-28 November 2026. Results are in [TEST-RESULTS-SUMMARY.md](TEST-RESULTS-SUMMARY.md).
+
+Harness corrections made during the run. Every affected test was rerun, and the faulty runs are kept as superseded evidence:
+
+- `Save-T33Csv` enumerates rows instead of wrapping a generic list in `@()`. The old form failed with "Argument types do not match" on Windows PowerShell 5.1, which turned the first security runs into `ERROR`.
+- Script 30's independent reads use `sh -c` commands without embedded double quotes, plus `set -f`. Windows PowerShell 5.1 does not escape double quotes in native arguments, so the first Portuguese exchange run could check only one of its four references.
+- Script 24 records each container's `StartedAt`. Script 25 now returns `BLOCKED` unless every container recorded as running has started again since script 24. Without this check, a run in which no restart happened was judged as if one had.
+- Script 25 treats a volume written by a container that was running before the restart (a database, for example) as live. It records how many pre-restart files survived instead of demanding byte identity. Idle volumes must still be identical. Previously the growing ClickHouse volume produced a false defect.
+- Script 99 labels any evidence folder that contains `INVALID-RUN.txt` as superseded in the evidence index.
+
+Procedure notes:
+
+- A full host reboot is an acceptable restart for RES-07 and is stronger than a Docker Desktop restart. Script 25 proves either one happened.
+- Restart Docker Desktop from its own window, tray icon or Start menu. Do not start it from a shell hosted inside a packaged (MSIX) desktop app: that app's file-system virtualisation redirects Docker's AppData writes, settings renames fail and the backend crashes on start.
+- The orchestrator down/up check (RES-04b) was run by hand on 27 November and recorded. A scripted switch for script 22 is still to be added.
+
+Not yet run: UX-01 and UX-02, which need 3 to 5 evaluators.
+
 ## v0.1 - 27 November 2026 (pre-release, not yet executed)
 
 - Added the cross-node supplementary package for the Task 3.3 elements the September closure runs did not cover:

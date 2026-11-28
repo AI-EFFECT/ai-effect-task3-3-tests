@@ -63,7 +63,7 @@ Each node suite checks its own `ExpectedCommit`. Use a copy of the node's `Test-
 .\21-Test-Orchestrator-Restart-Midrun.ps1 -Component Redis
 .\22-Test-Orchestrator-State-Recreate.ps1
 .\24-Record-Before-Engine-Restart.ps1
-   -> restart Docker Desktop (whale icon > Restart) and wait until it is running
+   -> restart Docker Desktop (whale icon > Restart), or reboot the host, and wait until it is running
 .\25-Verify-After-Engine-Restart.ps1
 .\99-Collect-Closeout.ps1
 ```
@@ -73,6 +73,7 @@ Notes on specific scripts:
 - **Script 30 on the German node.** The German workflow cannot complete without VILLASnode, but the outputs of its completed tasks (for example the data provider) can still be exchanged. If a node's workflow keeps no usable reference, save one DataReference as JSON (`{"protocol": ..., "uri": ..., "format": ...}`) and pass `-SourceReferenceFile`.
 - **Script 31** runs before the restart tests on purpose, so it measures the template on a clean orchestrator.
 - **Script 22** deletes all orchestrator state held only in Redis. Run it after the node-level tests.
+- **Scripts 24 and 25.** Restart Docker Desktop from its own window, tray icon or Start menu, never from a shell hosted inside a packaged (MSIX) desktop app. That app's file-system virtualisation redirects Docker's AppData writes, and the backend crashes on start. A host reboot is also accepted. Script 25 returns `BLOCKED`, and keeps the state from script 24, if no restart happened.
 
 ## Step 3: UX evaluation
 

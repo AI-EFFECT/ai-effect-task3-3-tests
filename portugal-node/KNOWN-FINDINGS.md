@@ -8,6 +8,14 @@ These findings apply to frozen AI-EFFECT commit `486ccc702bb2afca79fb7d31258d62e
 | PT-CFG-02 | Synthetic Data's supplied healthcheck calls undefined `/`. | Script 04: `/` and `/health` returned `404`; `/docs`, `/openapi.json` and `/models` returned `200`. | Supplied Compose can classify an available API as unhealthy. | Use a documented endpoint or add a dedicated health endpoint. |
 | PT-SC-01 | Legacy Data Provision runs gRPC on `50051`, while the supplied sidecar expects HTTP on `600`. | Script 31 recorded the running service, gRPC startup log and effective sidecar configuration. | Legacy-sidecar workflow cannot be exercised as supplied; integrated route is unaffected. | Supply an approved gRPC-aware adapter or compatible official deployment configuration. |
 
+### Added by the supplementary package (27 November 2026, AI-EFFECT `bfe655d`)
+
+| ID | Finding | Validated evidence | Impact | Recommended owner action |
+|---|---|---|---|---|
+| PT-SEC-01 | The integrated TEF services do not enforce the service key. The TEF Compose file does not pass `SERVICE_API_KEY`, and Data Provision, Knowledge Store and Synthetic Data publish their ports on `0.0.0.0`. | Supplementary script 11: `POST /control/execute` with no token and with an invalid token returned `422` (request validation) on ports 8001, 8002 and 8003, not `401`. | Anyone who can reach the host can call the TEF control endpoints. | Pass `SERVICE_API_KEY` to every TEF service and bind ports to `127.0.0.1` or remove them. |
+| PT-NET-01 | The TEF Synthetic Data service and the Dutch synthesizer both register `synthetic-data` on the shared `ai-effect-services` network. | Supplementary cross-node check: 20 lookups resolved to Portugal 6 times and to the Netherlands 14 times. | HTTP references to `synthetic-data` reach either node at random when both run. | Use node-unique service names or aliases. |
+| PT-RES-01 | `tef-clickhouse` has no restart policy. | Supplementary scripts 24 and 25: it stayed down after a host reboot while the other TEF services returned. | The pipeline needs a manual start after a reboot. | Add `restart: unless-stopped`. |
+
 ## Recorded observations, not confirmed defects
 
 - Three repeated integrated runs completed with 1,000 rows and 10 columns each. Their generated-data hashes differed. Synthetic variation is expected, but deterministic reproducibility was not established because the workflow had no asserted fixed-seed contract.

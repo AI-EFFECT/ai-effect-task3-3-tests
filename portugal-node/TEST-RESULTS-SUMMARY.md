@@ -29,6 +29,23 @@ The external TEF working tree contained the supplied integration changes. The su
 | Legacy-sidecar interoperability | Blocked as supplied | gRPC `50051` service is incompatible with sidecar's HTTP `600` expectation; script 32 was correctly not run. |
 | Close-out and shutdown | Pass | Baseline, fixture hash, manifests and active runtime inventory were saved; test containers were then stopped. |
 
+## Baseline rerun on `bfe655d` - 27 November 2026
+
+Scripts 00, 01, 02, 10, 11 and 20 all passed against `bfe655d`, with Docker
+Engine 29.9.2 and Compose v5.6.1. The supplementary package added these results
+for this node:
+
+- **PT-SEC-01:** the three TEF control endpoints fail open.
+- **Name collision:** both this node and the Dutch node register
+  `synthetic-data` on the shared network.
+- **Restart policy:** `tef-clickhouse` has none and stayed down after a host
+  reboot.
+- **Exchange:** three output references reached a third-party vendor with
+  identical SHA-256.
+- **Backup and restore:** both node volumes restored with identical manifests.
+
+See [../supplementary/TEST-RESULTS-SUMMARY.md](../supplementary/TEST-RESULTS-SUMMARY.md).
+
 ## Overall Task 3.3 position
 
 The Portugal integrated route has a defensible functional closure for the tested baseline. It demonstrates authenticated orchestration, cross-service HTTP data exchange, basic semantic transformation, complete four-stage execution, safe invalid-input handling, repeated execution, container restart/rerun and bounded two-workflow concurrency.
